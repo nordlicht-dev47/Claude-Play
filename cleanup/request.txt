@@ -1,2 +1,1 @@
-asset fi_*
-asset gx_*
+asset ogx_*
