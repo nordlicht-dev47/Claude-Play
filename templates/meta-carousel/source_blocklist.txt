@@ -14,3 +14,8 @@ iggm
 \bezg\b
 u4gm
 ggwtb
+# Added 27.12.2026 (weekly run): timesaver.gg (Tier 2 since 06.12.) and neuralboost.gg (candidate) are boosting shops (own pages sell MW4 bot lobbies / leveling / camo boosts) -> Never.
+# Generic rule: any domain with "boost" in its name (neuralboost, boostingxp, kingboost ...) is a boosting vendor.
+timesaver\.gg
+\btimesaver\b
+[a-z0-9-]*boost[a-z0-9-]*\.(gg|com|net|io|co)
