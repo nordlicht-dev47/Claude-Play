@@ -9,3 +9,9 @@ camera_shutter | camera shutter | 2
 cash | cash register | 3
 gunshot | gunshot single | 3
 reload | gun reload | 3
+boom | cinematic boom sub | 4
+glitch | glitch digital noise | 2
+braam | braam trailer | 5
+metalhit | metal impact hit | 2
+tick | clock tick | 1
+beep | electronic beep | 1
