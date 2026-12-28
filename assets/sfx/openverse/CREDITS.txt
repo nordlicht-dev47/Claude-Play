@@ -8,3 +8,5 @@ camera_shutter "Camera Shutter" by roachpowder is marked with CC0 1.0. To view t
 cash "Cash register" by MaoDin204 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
 gunshot "pistol_riccochet.ogg" by Diboz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
 reload "Machine gun reload" by SamsterBirdies is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+boom "Sub Rush 2" by JarredGibb is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+glitch "Glitch Corruption" by dotY21 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
