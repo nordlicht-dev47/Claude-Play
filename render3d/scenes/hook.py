@@ -129,7 +129,7 @@ ps.effector_weights.gravity = 1.0; ps.use_rotations = False
 cd = bpy.data.cameras.new('Cam'); cd.lens = 36; cd.sensor_width = 36; cd.sensor_fit = 'VERTICAL'
 cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.2
 cam = bpy.data.objects.new('Cam', cd); sc.collection.objects.link(cam); sc.camera = cam
-tgt = bpy.data.objects.new('T', None); tgt.location = (0, 0.2, 1.35); sc.collection.objects.link(tgt)
+tgt = bpy.data.objects.new('T', None); tgt.location = (0, 0.2, 0.95); sc.collection.objects.link(tgt)
 cd.dof.focus_object = g
 tr = cam.constraints.new('TRACK_TO'); tr.target = tgt; tr.track_axis = 'TRACK_NEGATIVE_Z'; tr.up_axis = 'UP_Y'
 cam.location = (-1.2, -9.6, 1.0); cam.keyframe_insert('location', frame=1)
