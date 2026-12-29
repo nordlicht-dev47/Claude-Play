@@ -1,0 +1,74 @@
+name: render3d
+# Distributed Blender (Cycles, CPU) render farm on free standard runners.
+# Job file render3d/jobs/<name>.json: {"scene": "<file in render3d/scenes>", "start": 1, "end": 180, "chunks": 20, "pct": 100, "spp": 32, "fps": 60}
+# Frames are rendered in parallel chunks, encoded to <name>.mp4 and uploaded to the draft release "renders" (never committed).
+on:
+  push:
+    branches: [brand-assets]
+    paths: ['render3d/jobs/*.json']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'push' || !github.event.forced }}
+    outputs:
+      job: ${{ steps.p.outputs.job }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'render3d/jobs/*.json' | head -1)
+          name=$(basename "$f" .json); echo "job=$name" >> $GITHUB_OUTPUT
+          python3 - "$f" >> $GITHUB_OUTPUT <<'PY'
+          import json, sys
+          j = json.load(open(sys.argv[1])); s, e, c = j['start'], j['end'], j.get('chunks', 20)
+          n = e - s + 1; step = -(-n // c); parts = []
+          for i in range(c):
+              a = s + i * step; b = min(e, a + step - 1)
+              if a <= e: parts.append({'a': a, 'b': b})
+          print('matrix=' + json.dumps({'include': parts}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q bpy==5.3.1
+      - name: Render
+        run: |
+          j=render3d/jobs/${{ needs.plan.outputs.job }}.json
+          scene=$(jq -r .scene $j); pct=$(jq -r '.pct // 100' $j); spp=$(jq -r '.spp // 32' $j)
+          mkdir -p out && python render3d/scenes/$scene out ${{ matrix.a }} ${{ matrix.b }} $pct $spp 2>&1 | grep -E "DONE|Error|Traceback" || true
+          ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "f-${{ matrix.a }}", path: out/*.png, retention-days: 1}
+  encode:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: frames, merge-multiple: true}
+      - name: Encode + upload
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          name=${{ needs.plan.outputs.job }}; j=render3d/jobs/$name.json; fps=$(jq -r '.fps // 60' $j); s=$(jq -r .start $j)
+          ls frames | wc -l
+          ffmpeg -y -loglevel error -framerate $fps -start_number $s -i frames/f_%04d.png -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p /tmp/$name.mp4
+          ls -la /tmp/$name.mp4
+          gh release view renders >/dev/null 2>&1 || gh release create renders --draft --title renders --notes "Render outputs (temporary)"
+          gh release upload renders /tmp/$name.mp4 --clobber && echo "UPLOADED $name.mp4"
