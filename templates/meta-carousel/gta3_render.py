@@ -134,8 +134,8 @@ V4CSS = '''
 .loc{position:absolute;left:44px;padding:10px 18px 10px 14px;border-radius:30px;background:rgba(10,4,18,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);
  font-family:IT;font-weight:800;font-size:21px;letter-spacing:4px;color:#fff;display:flex;align-items:center;gap:10px}
 .loc i{width:10px;height:10px;border-radius:50%;background:#ff4f8b;box-shadow:0 0 0 5px rgba(255,79,139,.25)}
-.src{bottom:134px;left:72px}
-.prog{bottom:138px;right:160px}
+.src{bottom:196px;left:72px}
+.prog{bottom:200px;right:160px}
 .card{bottom:104px}
 .idx{z-index:3}
 .facts{left:58px;width:870px;gap:16px;align-items:stretch}
@@ -147,7 +147,7 @@ V4CSS = '''
 .facts.f3{gap:12px;width:870px}.facts.f3 div{padding:16px 16px 18px}.facts.f3 small{font-size:17px;letter-spacing:2.5px}.facts.f3 strong{font-size:52px}.facts.f3 p{font-size:21px}
 .body{font-size:40px;line-height:1.34;width:860px}
 .cardline{position:absolute;left:72px;right:72px;bottom:168px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.04))}
-.disc{position:absolute;left:62px;bottom:136px;font-family:IT;font-weight:700;font-size:15px;letter-spacing:3px;line-height:1.5;width:520px;color:rgba(255,255,255,.6)}
+.disc{position:absolute;left:62px;bottom:196px;font-family:IT;font-weight:700;font-size:15px;letter-spacing:3px;line-height:1.5;width:520px;color:rgba(255,255,255,.6)}
 '''
 
 
@@ -198,7 +198,7 @@ def cover(d):
                 + f'<div class="fg m" style="top:{ht}px;height:{hh}px;background-image:url(/_build/gta/{hero["fg"]})"></div>'
                 + f'<div class="neon fit" style="top:{c.get("neon_top", 960)}px" data-size="104" data-max="700">{E(c["neon"])}</div>'
                 + ''.join(f'<div class="body" style="top:{t}px">{x}</div>' for t, x in c.get('lines', []))
-                + f'<div class="swipe" style="top:1250px">{c.get("swipe", "SWIPE <b>›</b>")}</div>')
+                + f'<div class="swipe" style="top:1205px">{c.get("swipe", "SWIPE <b>›</b>")}</div>')
         return base(body, d, amb=c.get('amb'), cover=True)
     body = ((f'<div class="shot" style="top:0;height:608px;opacity:{c.get('bg_opacity', .6)};background-image:url(/_build/gta/{c["bgshot"]})"></div>' if c.get('bgshot') else '')
             + f'<div class="sun" style="right:-90px;top:{c.get("sun_top", 420)}px;width:640px;height:640px"></div>'
@@ -209,7 +209,7 @@ def cover(d):
             + f'<div class="h fit" style="top:340px" data-size="{c.get("size", 176)}" data-max="960">{c["big"]}</div>'
             + f'<div class="neon fit" style="top:{c.get("neon_top", 515)}px" data-size="104" data-max="640">{E(c["neon"])}</div>'
             + (f'<div class="tcard" style="top:{c.get("times_top", 720)}px"><h4>{E(c.get("times_title", ""))}</h4>' + ''.join((f'<div style="justify-content:flex-start"><i class="ck">✓</i><span>{E(a)}</span></div>' if b == '✓' else f'<div><span>{E(a)}</span><b>{E(b)}</b></div>') for a, b in c['times']) + (f'<p>{E(c["times_note"])}</p>' if c.get('times_note') else '') + '</div>' if c.get('times') else '')
-            + f'<div class="swipe" style="top:1250px">{c.get("swipe", "SWIPE <b>›</b>")}</div>')
+            + f'<div class="swipe" style="top:1205px">{c.get("swipe", "SWIPE <b>›</b>")}</div>')
     return base(body, d, amb=c.get('amb'), cover=True)
 
 
